@@ -21,7 +21,7 @@ Known limitation: the retained LinUCB implementation has differences between Pyt
 
 Only **LDBC SNB Interactive v1, Datagen 1.0.0: SF0.1, SF1 and SF10** are active. Obtain CsvBasic–LongDateFormatter snapshots and official update streams from the [LDBC dataset catalogue](https://ldbcouncil.org/benchmarks/snb/datasets/). These are three scales of one synthetic social-graph domain. The queries are custom microbenchmarks, not the full official LDBC query suite.
 
-Datasets and results are excluded from this repository. Keep original inputs under `data/raw/`. Each directory below must contain `snapshot/vertices.csv`, `snapshot/edges.csv`, `updates/calibration/events.jsonl`, `updates/evaluation/events.jsonl`, and `metadata/manifest.json` with matching checksums:
+Keep original inputs under `data/raw/`. Each directory below must contain `snapshot/vertices.csv`, `snapshot/edges.csv`, `updates/calibration/events.jsonl`, `updates/evaluation/events.jsonl`, and `metadata/manifest.json` with matching checksums:
 
 ```text
 data/processed/ldbc_snb_i1_v100_sf01/
@@ -61,4 +61,15 @@ Local checks (not a full INET experiment):
 .venv\Scripts\python.exe -m ruff check --no-cache src tests run.py
 ```
 
-Source layout: `src/` (processing, methods, workflow and analysis), `simulator/omnetpp/` (C++/NED and shell helpers), `config/study.json` (experiment design), `tests/` (regression checks). `data/manifests/datasets.json` is the small dataset registry, not dataset content. Papers, figures, outputs, environments and caches are excluded from Git.
+Source layout: `src/` (processing, methods, workflow and analysis), `simulator/omnetpp/` (C++/NED and shell helpers), `config/study.json` (experiment design), `tests/` (regression checks). `data/manifests/datasets.json` lists dataset metadata. Source and prepared datasets, full run directories, manuscripts, local environments and caches are kept outside the tracked tree.
+
+## 4. Reproduce the paper analysis
+
+The manuscript's supplementary archive `ESM_2.zip` (Online Resource 2) contains selected query-level results for all three scales, source checksums, and the code for the post-hoc bootstrap, switching replay and revised figures. It corresponds to [the frozen study source](https://github.com/Phung270505/SafeBenefit/tree/5032ad843f80455156c918117ba070e551d029c7).
+
+After obtaining the archive accompanying the manuscript, extract it and run these commands from the extracted folder. The analysis uses the retained simulation results and requires only Python 3.12 or later and the packages below.
+
+```powershell
+python -m pip install numpy==2.3.1 matplotlib==3.10.7
+python reproduce.py
+```
